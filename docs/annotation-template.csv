@@ -1,0 +1,4 @@
+clip_id,subject_id,exercise,view,rater_id,depth_status,torso_status,tempo_status,balance_status,valgus_status,symmetry_status,bodyline_status,hand_status,head_status,stability_status,step_status,total_score,top1_issue,confidence,notes,rules_version
+S001_SUB01,SUB01,squat,side,R1,pass,pass,pass,pass,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,92,SQUAT_DEPTH,0.95,"蹲到平行，节奏稳",v0.1-provisional
+S002_SUB02,SUB02,squat,side,R1,warning,fail,pass,warning,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,not_assessed,58,SQUAT_TORSO,0.88,"前倾明显；侧面看不到膝内扣",v0.1-provisional
+P001_SUB03,SUB03,pushup,side,R2,pass,not_assessed,pass,not_assessed,not_assessed,not_assessed,pass,pass,not_assessed,not_assessed,not_assessed,95,PUSHUP_DEPTH,0.93,"身体成直线",v0.1-provisional

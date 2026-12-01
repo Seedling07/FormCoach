@@ -1,0 +1,12 @@
+{
+  "depth_warn_min": 20.0,
+  "depth_pass_min": 30.0,
+  "depth_pass_max": 80.0,
+  "depth_warn_max": 100.0,
+  "torso_pass_max": 50.0,
+  "torso_warn_max": 60.0,
+  "tempo_pass_lo": 1.2,
+  "tempo_pass_hi": 3.0,
+  "tempo_warn_lo": 0.8,
+  "tempo_warn_hi": 4.0
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>形准 FormCoach · 弓步前腿选择</title>
+<style>
+  :root{--bg:#070d18;--line:#1e3149;--text:#e7eef8;--muted:#8ba0ba;--brand:#38bdf8;--good:#4ade80;--warn:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 600px at 20% -10%,#12253d 0%,var(--bg) 55%);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .page{max-width:860px;margin:0 auto;padding:42px 22px 60px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.7;max-width:720px}
+  .phone{width:360px;max-width:100%;margin:26px auto 0;aspect-ratio:9/19.2;background:#050a12;border:1px solid #26384f;border-radius:44px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative}
+  .phone:before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:92px;height:24px;background:#050a12;border-radius:999px;z-index:5}
+  .screen{height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0b1524,#0a1220);display:flex;flex-direction:column}
+  .status{display:flex;justify-content:space-between;padding:14px 20px 6px;font-size:10px;color:#9db2ca}
+  .content{padding:8px 16px 16px;flex:1;display:flex;flex-direction:column;min-height:0}
+  .h1{font-size:21px;font-weight:800;margin:2px 0 4px}
+  .small{font-size:11px;color:var(--muted);line-height:1.6}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .back{width:28px;height:28px;border-radius:9px;background:#101d2e;border:1px solid #1e3149;display:flex;align-items:center;justify-content:center;color:#9fb4cc;font-size:14px;cursor:pointer}
+  .choice{display:flex;gap:12px;align-items:center;border:1px solid #1d3049;border-radius:16px;padding:12px;margin-top:10px;background:#0f1c2e;cursor:pointer;transition:.15s}
+  .choice:hover{border-color:#2d5b7e}
+  .choice.selected{border-color:var(--brand);background:#0d2237;box-shadow:0 0 0 1px rgba(56,189,248,.35) inset}
+  .choice .fig{width:64px;height:72px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#0a1625;border-radius:12px;border:1px solid #1b2c42}
+  .choice .t{font-size:14px;font-weight:700}
+  .choice .d{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .check{margin-left:auto;width:18px;height:18px;border-radius:50%;border:1px solid #2a4562;color:transparent;display:flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
+  .choice.selected .check{background:#0b2b1c;border-color:#1f6f45;color:var(--good)}
+  .tag{display:inline-block;font-size:9px;border:1px solid #2a3b55;border-radius:999px;padding:2px 7px;color:#9fb4cc;background:#142033}
+  .note{background:#2a1c08;border:1px solid #92400e;color:#fcd34d;border-radius:12px;padding:10px 12px;font-size:10.5px;line-height:1.6;margin-top:12px}
+  .cta{background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border-radius:14px;padding:12px;text-align:center;font-size:13px;margin-top:auto;cursor:pointer;border:0}
+  .cta:disabled{opacity:.45;cursor:not-allowed}
+  .ghost{background:#132338;color:#b9cae0;border:1px solid #28425f;margin-top:8px}
+  .live{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;border:1px solid #1e3149;background:linear-gradient(180deg,#182838,#0f1a26 55%,#1b232c);display:none}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,#1d2a36,#111a24)}
+  .live .top{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#bdd2e8;z-index:2}
+  .badge{background:rgba(7,13,24,.65);border:1px solid #2a4562;border-radius:999px;padding:4px 9px}
+  .count{position:absolute;left:0;right:0;bottom:92px;text-align:center;font-size:34px;font-weight:800;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .count small{font-size:12px;color:#9fb4cc;font-weight:500}
+  .cue{position:absolute;left:14px;right:14px;bottom:48px;background:rgba(8,18,30,.86);border:1px solid #2d5b7e;border-radius:12px;padding:9px 11px;font-size:12px;color:#e0f2fe}
+  .cue b{color:#7dd3fc}
+  .dots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:9px;color:#8ea4bb}
+  .dot{display:flex;align-items:center;gap:5px}
+  .dot i{width:7px;height:7px;border-radius:50%;display:block}
+  .caption{text-align:center;color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}
+  .caption b{color:#dbe7f5}
+  .foot{margin-top:26px;color:#6f849c;font-size:11px;line-height:1.8;max-width:760px}
+  @media(max-width:520px){.page{padding:26px 12px 44px}.phone{width:100%}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>弓步蹲 · 前腿选择</h1>
+  <p class="sub">弓步是单侧动作；系统必须知道哪条腿在前，否则深度、步长、膝轨迹都会算错。这是 D18 的 UI 落点。</p>
+
+  <div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>● ● ●</span></div>
+
+    <!-- selection -->
+    <div class="content" id="selectView">
+      <div class="row" style="padding:2px 0 4px"><div class="back" onclick="alert('返回动作库（原型未接）')">‹</div><div class="small">第 1 步 / 3</div><div style="width:28px"></div></div>
+      <div class="h1">哪条腿在前？</div>
+      <div class="small">选错前腿，本次评分会全错。交替弓步放到 v1.1。</div>
+
+      <div class="choice selected" data-leg="left" role="button" aria-pressed="true" onclick="pick('left')">
+        <div class="fig">
+          <svg width="52" height="64" viewBox="0 0 52 64">
+            <circle cx="26" cy="8" r="5" fill="#38bdf8"/>
+            <path d="M26 13 L26 30 M26 30 L16 44 L12 58 M26 30 L36 42 L42 52" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M16 44 L12 58" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M10 60 L18 60 M40 54 L46 54" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><div class="t">左腿在前</div><div class="d">左脚在前，右膝向地面下沉；绿色为前腿</div></div>
+        <div class="check">✓</div>
+      </div>
+
+      <div class="choice" data-leg="right" role="button" aria-pressed="false" onclick="pick('right')">
+        <div class="fig">
+          <svg width="52" height="64" viewBox="0 0 52 64">
+            <circle cx="26" cy="8" r="5" fill="#a78bfa"/>
+            <path d="M26 13 L26 30 M26 30 L16 44 L12 58 M26 30 L36 42 L42 52" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M36 42 L42 52" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M10 60 L18 60 M40 54 L46 54" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div><div class="t">右腿在前</div><div class="d">右脚在前，左膝向地面下沉；绿色为前腿</div></div>
+        <div class="check">✓</div>
+      </div>
+
+      <div class="note">侧前 30–45° 机位只能评估深度/躯干/步长/平衡；“前膝轨迹”需要正面，本次会显示未评估。</div>
+
+      <button class="cta" id="startBtn" onclick="startLive()">继续 · 架手机</button>
+    </div>
+
+    <!-- live -->
+    <div class="content" id="liveView" style="display:none">
+      <div class="row" style="padding:0 2px 8px"><div><div style="font-size:13px;font-weight:700">弓步蹲 · 第 2 组</div><div class="small">目标 10 次/侧 · 00:32</div></div><div class="back" onclick="backToSelect()">‹</div></div>
+      <div class="live" id="liveCam">
+        <div class="floor"></div>
+        <div class="top"><span class="badge" id="legBadge">左腿在前</span><span class="badge">● REC</span></div>
+        <svg viewBox="0 0 300 380" style="position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:88%;height:88%">
+          <circle cx="150" cy="54" r="17" fill="none" stroke="#e2f3ff" stroke-width="2.6"/>
+          <path d="M150 71 L150 190 M150 112 L105 150 M150 112 L195 150 M150 190 L118 274 M150 190 L182 274 M118 274 L112 344 M182 274 L188 344" fill="none" stroke="#e2f3ff" stroke-width="3.2" stroke-linecap="round" opacity=".92"/>
+          <path d="M104 150 L96 202 M196 150 L204 202" fill="none" stroke="#e2f3ff" stroke-width="3" stroke-linecap="round" opacity=".92"/>
+          <circle cx="118" cy="274" r="6" fill="#4ade80"/><circle cx="182" cy="274" r="5" fill="#38bdf8"/>
+        </svg>
+        <div class="count">6 <small>/ 10</small></div>
+        <div class="cue"><b>前膝对准脚尖</b> · 别向内夹</div>
+        <div class="dots">
+          <span class="dot"><i style="background:#4ade80"></i>深度</span>
+          <span class="dot"><i style="background:#fbbf24"></i>前膝</span>
+          <span class="dot"><i style="background:#334155"></i>轨迹</span>
+        </div>
+      </div>
+      <button class="cta" style="background:#132338;color:#b9cae0;border:1px solid #28425f" onclick="backToSelect()">结束这一组</button>
+    </div>
+  </div></div>
+
+  <div class="caption"><b>交互原型</b>：点左/右切换前腿；“继续”进入实时页，实时页会显示当前选择。用浏览器打开即可点。</div>
+  <div class="foot">评审重点：① 前腿选择放在“选动作”之后、“架手机”之前，是否合理？② 选错时是否需要在实时页允许一键切换并清空计数？③ 交替弓步是否值得进 v1.1？</div>
+</div>
+
+<script>
+  let front = 'left';
+  function pick(leg) {
+    front = leg;
+    document.querySelectorAll('.choice').forEach(el => {
+      const on = el.dataset.leg === leg;
+      el.classList.toggle('selected', on);
+      el.setAttribute('aria-pressed', String(on));
+    });
+  }
+  function startLive() {
+    document.getElementById('selectView').style.display = 'none';
+    document.getElementById('liveView').style.display = 'flex';
+    document.getElementById('legBadge').textContent = front === 'left' ? '左腿在前' : '右腿在前';
+  }
+  function backToSelect() {
+    document.getElementById('liveView').style.display = 'none';
+    document.getElementById('selectView').style.display = 'flex';
+  }
+</script>
+</body>
+</html>

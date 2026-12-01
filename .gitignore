@@ -1,0 +1,21 @@
+# toolchains / build outputs
+.toolchain/
+android-app/build/
+android-app/.gradle/
+dist/*.apk
+*.keystore
+
+# local runtime / caches
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# user data must never be published
+prototype/data/raw/
+prototype/data/validation/
+prototype/out/
+
+# local Android SDK path
+local.properties
+

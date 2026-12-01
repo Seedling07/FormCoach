@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0b1220"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<title>形准 FormCoach · 浏览器 YOLO26 演示</title>
+<style>
+  :root{--bg:#070d18;--panel:#0e1828;--line:#1e3149;--text:#e7eef8;--muted:#8ba0ba;--brand:#38bdf8;--good:#4ade80;--warn:#fbbf24;--bad:#fb7185}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 650px at 20% -10%,#12253d 0%,var(--bg) 55%);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .page{max-width:1180px;margin:0 auto;padding:36px 20px 60px}
+  h1{font-size:26px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.7;max-width:860px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+  .pill{border:1px solid var(--line);background:#0d1727;color:#b9cae0;border-radius:999px;padding:5px 11px;font-size:12px}
+  .pill.good{border-color:#166534;color:#86efac;background:#0b2417}
+  .pill.warn{border-color:#92400e;color:#fcd34d;background:#2a1c08}
+  .grid{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:start}
+  .stage{background:#0b1220;border:1px solid var(--line);border-radius:18px;padding:10px;position:relative;overflow:hidden;width:100%;max-width:560px;margin:0 auto}
+  video{display:none}
+  canvas{width:100%;height:auto;display:block;border-radius:12px;background:#101b2b;aspect-ratio:3/4}
+  .hud{position:absolute;left:22px;top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  .hud span{background:rgba(7,13,24,.72);border:1px solid #2a4562;border-radius:999px;padding:4px 9px;font-size:11px;color:#cfe0f1;backdrop-filter:blur(6px)}
+  .side{display:flex;flex-direction:column;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .k{font-size:11px;color:var(--muted);letter-spacing:.4px}
+  .big{font-size:30px;font-weight:800;margin-top:4px}
+  .small{font-size:11px;color:var(--muted);line-height:1.6}
+  button{background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border:0;border-radius:12px;padding:11px 14px;font-size:12px;cursor:pointer;width:100%}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .ghost{background:#132338;color:#b9cae0;border:1px solid #28425f}
+  .status{font-size:12px;color:#bfdbfe;line-height:1.6;margin-top:8px;min-height:36px}
+  .bar{height:7px;background:#1b2c42;border-radius:999px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22d3ee);transition:width .2s}
+  .issues{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .issue{border-left:3px solid var(--warn);background:#0f1c2e;border-radius:10px;padding:8px 10px;font-size:11px;color:#cbd5e1;line-height:1.5}
+  .issue.bad{border-left-color:var(--bad)}
+  .foot{color:#6f849c;font-size:11px;line-height:1.8;margin-top:20px}
+  .modal{position:fixed;inset:0;background:rgba(3,7,14,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal[hidden]{display:none}
+  .modalbox{width:min(560px,96vw);background:#0e1828;border:1px solid #28425f;border-radius:18px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+  .modalbox h3{margin:6px 0 10px;font-size:20px}
+  .steps{margin:0 0 8px 20px;padding:0;color:#cbd5e1;font-size:12px;line-height:1.8}
+  .checkline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#dbeafe;line-height:1.6;margin-top:10px}
+  .checkline input{margin-top:2px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}.page{padding:24px 12px 44px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>形准 FormCoach · 浏览器 YOLO26 演示</h1>
+  <p class="sub">真实 YOLO26n-pose ONNX 在浏览器 WASM 中运行：视频 → 17 关键点 → 深蹲计数。不是手机相机版，但同一模型/输出契约可直接迁移到 PWA/Capacitor。示例视频是过顶深蹲，分数无效，仅演示推理与计数。</p>
+  <div class="meta">
+    <span class="pill good" id="modelBadge">ONNX</span>
+    <span class="pill" id="inputBadge">输入</span>
+    <span class="pill">输出 1×300×57</span>
+    <span class="pill" id="pwaState">PWA 未注册</span>
+    <span class="pill warn">示例 = 过顶深蹲，不适用徒手阈值</span>
+  </div>
+
+  <div class="grid">
+    <div class="stage">
+      <video id="video" src="sample.mp4" muted playsinline preload="auto"></video>
+      <canvas id="canvas" width="720" height="960"></canvas>
+      <div class="hud">
+        <span id="hudRep">REP 0</span>
+        <span id="hudAngle">膝角 —</span>
+        <span id="hudAnkle">踝 —</span>
+        <span id="hudFps">— ms</span>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <div class="k">状态</div>
+        <div class="big" id="bigState">加载模型…</div>
+        <div class="status" id="status">正在加载 ONNX Runtime Web 与模型。</div>
+        <div class="bar"><i id="progress"></i></div>
+      </div>
+      <div class="card">
+        <div class="k">本次</div>
+        <div class="big"><span id="repCount">0</span> <span style="font-size:12px;color:#8ea0b8">rep</span></div>
+        <div class="small" id="summary">等待开始</div>
+        <div class="issues" id="issues"></div>
+      </div>
+      <div class="card">
+        <div class="k">历史（本机 · 仅摄像头模式）</div>
+        <div class="small" id="history">还没有记录</div>
+      </div>
+      <div class="card">
+        <button id="runBtn" disabled>运行示例视频</button>
+        <button id="cameraBtn" class="ghost" style="margin-top:8px" disabled>使用摄像头</button>
+        <button id="stopBtn" class="ghost" style="margin-top:8px" disabled>停止</button>
+        <button id="resetBtn" class="ghost" style="margin-top:8px">重置</button>
+        <button id="exportBtn" class="ghost" style="margin-top:8px" disabled>导出本次 JSON</button>
+        <button id="shotBtn" class="ghost" style="margin-top:8px" disabled>保存截图</button>
+        <div class="small" style="margin-top:10px">视频文件演示不需要摄像头；浏览器摄像头版已实现，需要 localhost 或 HTTPS。正式手机 App 仍建议原生封装。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    模型：YOLO26n-pose，COCO-17，AGPL-3.0，仅内部验证。示例视频：Mixkit 免费素材（过顶深蹲，药球），不适用徒手深蹲阈值。<br>
+    性能：桌面浏览器 WASM 数百 ms/帧（取决于设备），不是手机端指标；手机 TFLite/Core ML 另测。
+  </div>
+</div>
+
+<div class="modal" id="setup" hidden>
+  <div class="modalbox">
+    <div class="k">机位校准 · 30 秒</div>
+    <h3>侧对镜头，脚踝入镜</h3>
+    <ol class="steps">
+      <li>手机<b>横屏固定</b>，镜头与髋同高，距离 2–3 m。</li>
+      <li>人<b>侧对镜头</b>，头、肩、髋、膝、脚踝、脚掌都在画面内。</li>
+      <li>光线均匀，背景干净；不要穿全黑/全白宽松衣服。</li>
+    </ol>
+    <div class="warnbox" style="margin:12px 0">
+      机位偏侧前 30–45° 会把躯干前倾算大；本版本只用你确认的“侧面”，不自动猜机位。
+    </div>
+    <label class="checkline"><input type="checkbox" id="setupBodyweight"/> 我确认是<b>徒手深蹲</b>，没有器械/过顶</label>
+    <label class="checkline"><input type="checkbox" id="setupOk"/> 我已侧对镜头，脚踝和脚掌完整入镜</label>
+    <div class="small" style="margin-top:8px">画面只在本机处理，不上传；正式采集需另签《数据采集包》。</div>
+    <button id="setupStart" disabled style="margin-top:12px">打开摄像头</button>
+    <button id="setupCancel" class="ghost" style="margin-top:8px">取消</button>
+  </div>
+</div>
+<script src="ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+

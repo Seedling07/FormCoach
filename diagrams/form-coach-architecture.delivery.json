@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cd0a2180-9a0d-4d9c-b903-1a23dd59a1b1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "M:\\all4system\\workflow\\form-coach\\.archify\\architecture-form-coach-20261124-190900\\candidate.json",
+  "output": "M:\\all4system\\workflow\\form-coach\\diagrams\\form-coach-architecture.html",
+  "specification": {
+    "sha256": "e810993ee84445b7b45d99c12677d3f51151e43295c824eb34a62a989111c4fc",
+    "bytes": 8358
+  },
+  "artifact": {
+    "sha256": "6cb9081918744420c42cfc5368beba92cbdaf7aeaf9549acd0796e221446f917",
+    "bytes": 781106
+  }
+}

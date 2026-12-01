@@ -1,0 +1,105 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>形准 FormCoach · 本地工作台</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;background:radial-gradient(900px 500px at 15% -10%,#12253d,#070d18 60%);color:#e5edf7;font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:26px;margin:0 0 6px}.sub{color:#8ea0b8;font-size:13px;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+  .card{display:block;background:#0e1828;border:1px solid #1f2f47;border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:.15s}
+  .card:hover{border-color:#38bdf8;transform:translateY(-1px)}
+  .tag{font-size:10px;color:#7dd3fc;border:1px solid #28425f;border-radius:999px;padding:2px 7px}
+  h3{font-size:16px;margin:10px 0 4px}.card p{color:#8ea0b8;font-size:12px;line-height:1.6;margin:0}
+  .foot{color:#6f849c;font-size:11px;line-height:1.8;margin-top:24px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding:24px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>形准 FormCoach · 本地工作台</h1>
+  <div class="sub">本地服务运行中（以地址栏端口为准）。先填 truth，再看状态；所有数据只在本机。</div>
+
+  <div class="grid">
+    <a class="card" href="web-annotate/">
+      <span class="tag">优先</span>
+      <h3>M01 标注表 · 17 rep</h3>
+      <p>视频 + P/W/F + 下一个未填；填完导出 CSV。</p>
+    </a>
+    <a class="card" href="web-annotate/?clip=M02_side_standard">
+      <span class="tag">优先</span>
+      <h3>M02 标注表 · 14 rep</h3>
+      <p>M02 侧面；3 组（4/5/5）；填完导出 CSV。</p>
+    </a>
+    <a class="card" href="web-annotate/?clip=M03_side_standard">
+      <span class="tag">优先</span>
+      <h3>M03 标注表 · 15 rep</h3>
+      <p>M03 侧面；3 组（5/5/5）；填完导出 CSV。</p>
+    </a>
+    <a class="card" href="dist/FormCoach-0.1.0-debug.apk">
+      <span class="tag good">安卓</span>
+      <h3>下载 APK · 0.1.0</h3>
+      <p>WebView 包装 PWA，debug 签名；真机待验证。</p>
+    </a>
+    <a class="card" href="docs/15-盲评操作单.md">
+      <span class="tag">校准</span>
+      <h3>盲评操作单 · 46 rep</h3>
+      <p>第二评分员 PDF/步骤；解决 136/136 与 engine 相同的问题。</p>
+    </a>
+    <a class="card" href="prototype/out/calibration-raw/status.html">
+      <span class="tag">状态</span>
+      <h3>校准总览</h3>
+      <p>3/3 人、3/6 段、46 rep；truth 100%，但与 engine 完全一致，需盲评。</p>
+    </a>
+    <a class="card" href="prototype/out/video-demo-m02/report.html">
+      <span class="tag">报告</span>
+      <h3>M02 侧面报告</h3>
+      <p>14 rep、3 组、49.3 分；深度 37–68°。</p>
+    </a>
+    <a class="card" href="prototype/out/video-demo-m02-full/report.html">
+      <span class="tag good">D21</span>
+      <h3>M02 全蹲模式 · 75.0 分</h3>
+      <p>同一段视频，独立全蹲阈值；与平行模式不直接比较。</p>
+    </a>
+    <a class="card" href="prototype/out/video-demo-m03/report.html">
+      <span class="tag">报告</span>
+      <h3>M03 侧面报告</h3>
+      <p>15 rep、3 组（5/5/5）、58.5 分；节奏全部 fail。</p>
+    </a>
+    <a class="card" href="prototype/out/video-demo-raw/report.html">
+      <span class="tag">报告</span>
+      <h3>M01 报告</h3>
+      <p>17 rep、4 组（3/5/4/5）、61.2 分。</p>
+    </a>
+    <a class="card" href="prototype/out/calibration-raw/review_sheet_M02.pdf">
+      <span class="tag">打印</span>
+      <h3>M02 评审表 PDF</h3>
+      <p>按组逐 rep，给教练边看边勾。</p>
+    </a>
+    <a class="card" href="prototype/out/calibration-raw/review_sheet.pdf">
+      <span class="tag">打印</span>
+      <h3>M01 评审表 PDF</h3>
+      <p>17 rep、4 组，含深度/躯干/节奏。</p>
+    </a>
+    <a class="card" href="review.html">
+      <span class="tag">评审</span>
+      <h3>一页纸设计评审</h3>
+      <p>D17/D18/D20、真实视频结论、风险。</p>
+    </a>
+  </div>
+
+  <div class="foot">
+    如果链接打不开：确认 <code>python -m prototype.serve 8766 --bind 127.0.0.1 --directory .</code> 正在运行；<code>127.0.0.1</code> 只在本机有效。<br>
+    填完导出后，把 CSV 放回 <code>prototype/out/calibration-raw/</code>，再跑 <code>score_agreement</code>。
+  </div>
+</div>
+</body>
+</html>
+
+
+
+
+

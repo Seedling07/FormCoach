@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>形准 FormCoach · 边界状态线框</title>
+<style>
+  :root{--bg:#070d18;--panel:#0e1828;--line:#1e3149;--text:#e7eef8;--muted:#8ba0ba;--brand:#38bdf8;--good:#4ade80;--warn:#fbbf24;--bad:#fb7185}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1100px 650px at 20% -10%,#12253d 0%,var(--bg) 55%);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .page{max-width:1200px;margin:0 auto;padding:44px 24px 64px}
+  h1{font-size:26px;margin:0 0 8px}
+  .sub{color:var(--muted);font-size:13px;line-height:1.7;max-width:780px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 30px}
+  .pill{border:1px solid var(--line);background:#0d1727;color:#b9cae0;border-radius:999px;padding:5px 11px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+  .phone{width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/19.2;background:#050a12;border:1px solid #26384f;border-radius:44px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.55);position:relative}
+  .phone:before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:92px;height:24px;background:#050a12;border-radius:999px;z-index:5}
+  .screen{height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0b1524,#0a1220);display:flex;flex-direction:column}
+  .status{display:flex;justify-content:space-between;padding:14px 20px 6px;font-size:10px;color:#9db2ca}
+  .content{padding:8px 16px 16px;flex:1;display:flex;flex-direction:column;min-height:0}
+  .h1{font-size:20px;font-weight:700;margin:2px 0 2px}
+  .h2{font-size:13px;font-weight:600;margin:16px 0 8px;color:#cddbe9}
+  .small{font-size:11px;color:var(--muted);line-height:1.55}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .back{width:26px;height:26px;border-radius:9px;background:#101d2e;border:1px solid #1e3149;display:flex;align-items:center;justify-content:center;color:#9fb4cc;font-size:13px}
+  .choice{border:1px solid #1d3049;border-radius:16px;padding:13px;margin-top:10px;background:#0f1c2e}
+  .choice.active{border-color:#38bdf8;box-shadow:0 0 0 1px rgba(56,189,248,.35) inset;background:#0d2237}
+  .choice.disabled{opacity:.5}
+  .choice .t{font-size:14px;font-weight:700}
+  .choice .d{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .badge{font-size:9px;border:1px solid #2a3b55;border-radius:999px;padding:2px 7px;color:#9fb4cc}
+  .cta{background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border-radius:14px;padding:12px;text-align:center;font-size:13px;margin-top:auto}
+  .cta.ghost{background:#132338;color:#b9cae0;border:1px solid #28425f}
+  .cam{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;border:1px solid #1e3149;background:linear-gradient(180deg,#1b2b3d,#152435 45%,#202b34 46%,#141d27)}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#1d2a36,#111a24)}
+  .silhouette{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:64%;opacity:.75}
+  .checklist{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(7,13,24,.86);border:1px solid #2a4562;border-radius:14px;padding:10px 12px}
+  .check{display:flex;align-items:center;gap:8px;font-size:11px;padding:3px 0;color:#cfe0f1}
+  .tick{width:15px;height:15px;border-radius:50%;background:#0c2b1c;border:1px solid #1f6f45;color:var(--good);font-size:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .check.bad{color:#fecdd3}
+  .check.bad .tick{background:#2a0f12;border-color:#991b1b;color:var(--bad)}
+  .warnbox{background:#2a1c08;border:1px solid #92400e;color:#fcd34d;border-radius:12px;padding:10px 12px;font-size:11px;line-height:1.6;margin-top:10px}
+  .score{font-size:54px;font-weight:800;text-align:center;margin:18px 0 2px;color:#8ea0b8}
+  .score small{font-size:14px;color:var(--muted);font-weight:400}
+  .result{text-align:center;font-size:14px;font-weight:700;color:#fcd34d;margin-top:2px}
+  .list{background:#0f1c2e;border:1px solid #1d3049;border-radius:14px;padding:10px 12px;margin-top:12px}
+  .li{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;color:#cbd5e1;border-bottom:1px solid #17283e}
+  .li:last-child{border-bottom:0}
+  .li span:last-child{color:var(--muted)}
+  .caption{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+  .caption b{display:block;color:#dbe7f5;font-size:13px;margin-bottom:2px}
+  .foot{margin-top:30px;color:#6f849c;font-size:11px;line-height:1.8;max-width:900px}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}.page{padding:26px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>形准 FormCoach · 边界状态线框</h1>
+  <p class="sub">对应真实视频验证暴露的三个问题：动作变式不支持、脚踝出画、拍摄质量不足。目的是把“不评”做成明确、可理解的产品状态，而不是硬凑分数。</p>
+  <div class="meta"><span class="pill">D17 变式门槛</span><span class="pill">脚踝覆盖 &lt;70% 拒绝评分</span><span class="pill">2026-11-26</span></div>
+
+  <div class="grid">
+    <!-- 1. variant gate -->
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row" style="padding:2px 0 6px"><div class="back">‹</div><div class="small">第 1 步 / 3</div><div style="width:26px"></div></div>
+          <div class="h1">今天做哪种深蹲？</div>
+          <div class="small">当前版本只校准了“徒手深蹲”。其他变式的角度目标不同，硬评会误判。</div>
+
+          <div class="choice active">
+            <div class="row"><div class="t">徒手深蹲</div><span class="badge" style="color:#7dd3fc;border-color:#2d5b7e">已支持</span></div>
+            <div class="d">无器械 · 双脚与肩同宽 · 下蹲到大腿接近平行</div>
+          </div>
+          <div class="choice disabled">
+            <div class="row"><div class="t">过顶深蹲</div><span class="badge">暂不支持</span></div>
+            <div class="d">双手举过头顶；阈值与徒手不同，需要单独校准</div>
+          </div>
+          <div class="choice disabled">
+            <div class="row"><div class="t">高脚杯 / 杠铃深蹲</div><span class="badge">暂不支持</span></div>
+            <div class="d">有器械；需要检测重量/杠铃轨迹，后续版本支持</div>
+          </div>
+
+          <div class="warnbox">如果你刚才拿的是药球/哑铃/杠铃，请放下器械，改做徒手深蹲；否则本次不会给出评分。</div>
+          <div class="cta">开始徒手深蹲</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>01 变式门槛</b>先确认“徒手”；其他变式明确置灰，不用模糊的“其他”让用户误入。</div>
+    </div>
+
+    <!-- 2. framing gate -->
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row" style="padding:2px 0 8px"><div class="back">‹</div><div><div style="font-size:13px;font-weight:700">调整机位</div><div class="small">脚踝没有完整入镜</div></div></div>
+          <div class="cam">
+            <div class="floor"></div>
+            <svg class="silhouette" viewBox="0 0 200 300">
+              <ellipse cx="100" cy="42" rx="18" ry="21" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 5"/>
+              <path d="M100 64 L100 150 M100 92 L64 124 M100 92 L136 124 M100 150 L76 228 M100 150 L124 228 M76 228 L72 276 M124 228 L128 276" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+            </svg>
+            <div style="position:absolute;left:12px;right:12px;top:12px;text-align:center;font-size:10px;color:#fecdd3;background:rgba(42,15,18,.8);border:1px solid #991b1b;border-radius:999px;padding:5px 8px">脚踝被画面下边缘切掉 · 请后退或抬高手机</div>
+            <div class="checklist">
+              <div class="check"><span class="tick">✓</span>头部/肩部入镜</div>
+              <div class="check"><span class="tick">✓</span>髋/膝入镜</div>
+              <div class="check bad"><span class="tick">×</span>脚踝/脚掌完整（当前 48%）</div>
+              <div class="check"><span class="tick">✓</span>光线充足</div>
+            </div>
+          </div>
+          <div class="warnbox">脚踝覆盖低于 70% 时，深度和平衡不可信。系统会拒绝评分，而不是猜一个分数。</div>
+          <div class="cta">重新摆位</div>
+          <div class="cta ghost" style="margin-top:8px">查看摆位示范</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>02 机位硬门槛</b>“脚踝入镜”不是提示语，是开始按钮的前置条件。</div>
+    </div>
+
+    <!-- 3. quality report -->
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row" style="padding:2px 0 0"><div><div style="font-size:13px;font-weight:700">深蹲 · 本次拍摄</div><div class="small">今天 10:24 · 侧面机位</div></div><div class="back">×</div></div>
+          <div class="score">—<small> / 100</small></div>
+          <div class="result">拍摄质量不足 · 不评分</div>
+          <div class="small" style="text-align:center;margin-top:8px">脚踝仅在 48% 的帧中可见；深度/平衡无法可靠评估。</div>
+
+          <div class="list">
+            <div class="li"><span>脚踝覆盖</span><span style="color:#fb7185">48%</span></div>
+            <div class="li"><span>头部/髋/膝覆盖</span><span style="color:#4ade80">96%</span></div>
+            <div class="li"><span>光线</span><span>良好</span></div>
+            <div class="li"><span>动作计数</span><span>未评估</span></div>
+            <div class="li"><span>深度 / 平衡</span><span style="color:#8ba0ba">未评估</span></div>
+          </div>
+
+          <div class="warnbox">下次拍摄：手机与髋同高、后退 1 米、镜头稍微向下，确保脚掌四周留 10% 边距。</div>
+          <div class="cta">重新拍摄</div>
+          <div class="cta ghost" style="margin-top:8px">先看 15 秒摆位示范</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>03 不评分的报告</b>没有总分，但有“为什么”和“下一次怎么做”；这比 66 分更可信。</div>
+    </div>
+  </div>
+
+  <div class="foot">评审重点：① 变式门槛是否应该放在“选动作”之前？② 脚踝硬门槛会不会让新手一直卡住？需不需要“先拍一张检查照”的降级路径？③ 不评分的报告是否仍然值得保存/查看趋势？</div>
+</div>
+</body>
+</html>

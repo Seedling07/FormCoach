@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>形准 FormCoach · 教练评审工作表 v0.1</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #111827; background: #fff; font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; font-size: 10.5pt; line-height: 1.5; }
+  .page { max-width: 190mm; margin: 0 auto; }
+  h1 { font-size: 19pt; margin: 0 0 2mm; letter-spacing: .5px; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm; border-left: 4px solid #2563eb; padding-left: 2.5mm; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm; }
+  .sub { color: #4b5563; font-size: 9.5pt; }
+  .meta { display: flex; gap: 4mm; flex-wrap: wrap; margin: 3mm 0 5mm; font-size: 9pt; color: #374151; }
+  .pill { border: 1px solid #d1d5db; border-radius: 999px; padding: 1mm 2.5mm; }
+  .box { border: 1px solid #d1d5db; background: #f9fafb; border-radius: 2mm; padding: 3mm 3.5mm; margin: 3mm 0; }
+  .warn { border-color: #f59e0b; background: #fffbeb; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d1d5db; padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 700; }
+  td.c { text-align: center; }
+  .blank { height: 8mm; }
+  .check { font-size: 11pt; letter-spacing: 1px; }
+  .small { font-size: 8.5pt; color: #4b5563; }
+  .pagebreak { page-break-before: always; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 6mm; }
+  .line { border-bottom: 1px solid #111827; height: 8mm; }
+  .footer { color: #6b7280; font-size: 8pt; margin-top: 6mm; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+  ul { margin: 2mm 0 2mm 5mm; padding: 0; }
+  li { margin-bottom: 1mm; }
+  @media print { .no-print { display: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>形准 FormCoach · 教练评审工作表</h1>
+  <div class="sub">用于 2 小时阈值/话术抽审；不需要读代码。当前版本：v0.1-provisional（暂定），2026-11-26。</div>
+  <div class="meta">
+    <span class="pill">4 个动作</span>
+    <span class="pill">27 个单元测试</span>
+    <span class="pill">真实视频已验证管线</span>
+    <span class="pill">标准仍为暂定</span>
+  </div>
+
+  <div class="box warn">
+    <b>先说明边界：</b>这是健身动作建议，不是医疗诊断。评审目标是抓“明显误判”和“冒犯/恐吓话术”，不是在 2 小时内重做全部阈值。你不同意的地方，写“偏严/偏松/定义不清 + 建议值”即可。
+  </div>
+
+  <h2>0. 评审人信息</h2>
+  <table>
+    <tr><th style="width:28%">姓名 / 资质</th><td class="blank"></td><th style="width:18%">日期</th><td class="blank"></td></tr>
+    <tr><th>主要执教项目</th><td class="blank"></td><th>从业年限</th><td class="blank"></td></tr>
+  </table>
+
+  <h2>1. 先看 20 段视频（约 30 分钟）</h2>
+  <div class="box">
+    10 段“系统判 pass”、10 段“系统判 fail”。每段看一遍，勾选：
+    <span class="check">☐ 同意</span>
+    <span class="check">☐ 边界争议</span>
+    <span class="check">☐ 明显误判</span>
+    <span class="check">☐ 话术冒犯/过度诊断</span>
+  </div>
+  <table>
+    <thead><tr><th style="width:8%">#</th><th style="width:15%">片段 ID</th><th style="width:15%">系统结论</th><th style="width:17%">你的判断</th><th style="width:20%">类型</th><th>备注</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">2</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">3</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">5</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">6</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">7</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">8</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">9</td><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="c">10</td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="pagebreak">2. 阈值评审：深蹲（侧面）</h2>
+  <table>
+    <thead><tr><th style="width:18%">检查项</th><th style="width:12%">pass</th><th style="width:12%">warning</th><th style="width:12%">fail</th><th style="width:14%">你的判断</th><th>建议值 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>深度（膝角）</td><td>80–105°</td><td>105–115°</td><td>&gt;115°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>躯干前倾</td><td>≤40°</td><td>40–50°</td><td>&gt;50°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>节奏（下降）</td><td>1.2–3.0 s</td><td>0.8–1.2 / 3–4 s</td><td>&lt;0.8 / &gt;4 s</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>前后平衡</td><td>≤0.08 肩宽</td><td>0.08–0.12</td><td>&gt;0.12</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+    </tbody>
+  </table>
+  <div class="small">深蹲正面检查（膝外翻/对称）目前是实验功能，不随 MVP 上线；本次不评审。</div>
+
+  <h2>3. 阈值评审：俯卧撑（侧面）</h2>
+  <table>
+    <thead><tr><th style="width:18%">检查项</th><th style="width:12%">pass</th><th style="width:14%">warning</th><th style="width:12%">fail</th><th style="width:14%">你的判断</th><th>建议值 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>下放深度（肘角）</td><td>80–100°</td><td>100–110° / 70–80°</td><td>&gt;110° / &lt;70°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>身体直线</td><td>≥165°</td><td>155–165°</td><td>&lt;155°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>手位（TOP 位）</td><td>≤0.15 肩宽</td><td>0.15–0.30</td><td>&gt;0.30</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>节奏（下放）</td><td>1.0–3.0 s</td><td>0.7–1.0 / 3–4 s</td><td>&lt;0.7 / &gt;4 s</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 阈值评审：平板支撑（侧面）</h2>
+  <table>
+    <thead><tr><th style="width:18%">检查项</th><th style="width:12%">pass</th><th style="width:14%">warning</th><th style="width:12%">fail</th><th style="width:14%">你的判断</th><th>建议值 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>身体直线</td><td>≥170°</td><td>160–170°</td><td>&lt;160°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>肩肘位置</td><td>≤0.15 肩宽</td><td>0.15–0.30</td><td>&gt;0.30</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>头颈中立</td><td>75–105°</td><td>60–75 / 105–120°</td><td>其他</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>稳定性</td><td>≤0.03 躯干长</td><td>0.03–0.06</td><td>&gt;0.06</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 阈值评审：弓步蹲（侧前）</h2>
+  <table>
+    <thead><tr><th style="width:18%">检查项</th><th style="width:12%">pass</th><th style="width:14%">warning</th><th style="width:12%">fail</th><th style="width:14%">你的判断</th><th>建议值 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>前腿深度</td><td>85–100°</td><td>80–85 / 100–110°</td><td>&gt;110° / &lt;80°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>躯干前倾</td><td>≤15°</td><td>15–25°</td><td>&gt;25°</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>前膝轨迹</td><td>正面评估</td><td>正面评估</td><td>正面评估</td><td>☐同意 ☐偏严 ☐偏松</td><td>侧前不评估，需正面</td></tr>
+      <tr><td>步长</td><td>0.55–0.85 腿长</td><td>0.45–0.55 / 0.85–1.0</td><td>&lt;0.45 / &gt;1.0</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+      <tr><td>前后平衡</td><td>≤0.10 肩宽</td><td>0.10–0.15</td><td>&gt;0.15</td><td>☐同意 ☐偏严 ☐偏松</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="pagebreak">6. 话术评审（勾选需要改的）</h2>
+  <table>
+    <thead><tr><th style="width:20%">场景</th><th style="width:38%">当前话术</th><th style="width:10%">要改？</th><th>建议改法</th></tr></thead>
+    <tbody>
+      <tr><td>深度不足</td><td>“再蹲深一点”</td><td class="c">☐</td><td></td></tr>
+      <tr><td>膝内扣</td><td>“膝盖往外推”</td><td class="c">☐</td><td></td></tr>
+      <tr><td>躯干前倾</td><td>“胸口抬起来”</td><td class="c">☐</td><td></td></tr>
+      <tr><td>俯卧撑塌腰</td><td>“收紧核心”</td><td class="c">☐</td><td></td></tr>
+      <tr><td>平板塌腰</td><td>“臀部放平”</td><td class="c">☐</td><td></td></tr>
+      <tr><td>拍摄质量不足</td><td>“脚踝出画，本次不评分”</td><td class="c">☐</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. 结论</h2>
+  <div class="box">
+    <span class="check">☐ 同意当前阈值，可进入 beta</span><br/>
+    <span class="check">☐ 同意方向，但需修改上面标记的项后再上线</span><br/>
+    <span class="check">☐ 不同意，需重新校准</span>
+  </div>
+  <div class="box">
+    <b>最需要先改的 3 件事：</b>
+    <ol>
+      <li class="blank"></li>
+      <li class="blank"></li>
+      <li class="blank"></li>
+    </ol>
+  </div>
+
+  <div class="sign">
+    <div><div class="line"></div><div class="small">教练签名 / 日期</div></div>
+    <div><div class="line"></div><div class="small">产品负责人签名 / 日期</div></div>
+  </div>
+
+  <div class="footer">
+    形准 FormCoach · 教练评审工作表 v0.1 · 2026-11-26 · 本表仅用于内部标准校准，不构成医疗建议。
+  </div>
+</div>
+</body>
+</html>

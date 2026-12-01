@@ -1,0 +1,16 @@
+{
+  "name": "形准 FormCoach · YOLO26 演示",
+  "short_name": "形准",
+  "description": "手机端 YOLO26 动作识别演示：视频/摄像头 → 骨架 → 深蹲计数",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d18",
+  "theme_color": "#0b1220",
+  "lang": "zh-CN",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

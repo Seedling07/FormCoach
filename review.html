@@ -1,0 +1,207 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>形准 FormCoach · 设计评审 v0.1.7</title>
+<style>
+  :root{--bg:#070d18;--panel:#0e1828;--panel2:#111f33;--line:#1e3149;--text:#e7eef8;--muted:#8ba0ba;--brand:#38bdf8;--brand2:#22d3ee;--good:#4ade80;--warn:#fbbf24;--bad:#fb7185;--violet:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#12253d 0%,var(--bg) 55%);color:var(--text);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif}
+  .page{max-width:1180px;margin:0 auto;padding:46px 24px 72px}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:.4px}
+  h2{font-size:18px;margin:38px 0 14px;color:#dbe7f5}
+  h3{font-size:14px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:850px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 28px}
+  .pill{border:1px solid var(--line);background:#0d1727;color:#b9cae0;border-radius:999px;padding:6px 12px;font-size:12px}
+  .pill.good{border-color:#166534;color:#86efac;background:#0b2417}
+  .pill.warn{border-color:#92400e;color:#fcd34d;background:#2a1c08}
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card .k{font-size:11px;color:var(--muted);letter-spacing:.4px}
+  .card .v{font-size:28px;font-weight:800;margin-top:6px}
+  .card .v small{font-size:12px;color:var(--muted);font-weight:400}
+  .card p{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+  .card.accent{border-color:#1d4ed8;background:linear-gradient(135deg,#0f2b45,#10243a 60%,#1b1740)}
+  .tag{display:inline-block;font-size:10px;border-radius:999px;padding:2px 8px;border:1px solid #2a3b55;color:#b9cae0;background:#142033}
+  .tag.good{border-color:#166534;color:#86efac;background:#0b2417}
+  .tag.warn{border-color:#92400e;color:#fcd34d;background:#2a1c08}
+  .tag.bad{border-color:#991b1b;color:#fca5a5;background:#2a0f12}
+  .tag.info{border-color:#1d4ed8;color:#93c5fd;background:#0b1a33}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:500}
+  .img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#0b1220}
+  .caption{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.55}
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+  ul{margin:0;padding-left:19px;line-height:1.8;font-size:13px}
+  li{margin-bottom:4px}
+  .muted{color:var(--muted)}
+  .quote{border-left:3px solid var(--brand);background:#0d1b2c;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13px;line-height:1.7;color:#cfe0f1}
+  .warnbox{background:#2a1c08;border:1px solid #92400e;color:#fcd34d;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.7}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border-radius:11px;padding:10px 14px;font-size:12px;text-decoration:none;margin-top:10px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .links a{color:#7dd3fc;text-decoration:none;font-size:12px;border:1px solid #1d4ed8;background:#0b1a33;border-radius:999px;padding:6px 10px}
+  .links a:hover{background:#10243a}
+  .foot{margin-top:40px;color:#6f849c;font-size:11px;line-height:1.8}
+  @media(max-width:900px){.g4,.g3,.g2,.split{grid-template-columns:1fr}.page{padding:28px 14px 50px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>形准 FormCoach · 设计评审</h1>
+  <p class="sub">手机端 AI 动作教练：摄像头拍摄 → YOLO26 端侧关键点 → 动作阶段/指标 → 可解释评分 → 一条纠正建议。下面是一页纸评审版；完整依据在文档里。</p>
+  <div class="meta">
+    <span class="pill">v0.1.7 · 2026-11-29</span>
+    <span class="pill good">11 项决策已确认</span>
+    <span class="pill good">D17/D18 已确认</span>
+    <span class="pill good">57 个单元测试通过</span>
+    <span class="pill good">架构图 4 项 gate 通过</span>
+    <span class="pill">真实视频已验证</span>
+  </div>
+
+  <div class="grid g4">
+    <div class="card accent"><div class="k">MVP 范围</div><div class="v">4 <small>个徒手动作</small></div><p>深蹲 / 俯卧撑 / 平板 / 弓步；先深蹲+俯卧撑达标。</p></div>
+    <div class="card"><div class="k">端侧目标</div><div class="v">15–30 <small>FPS</small></div><p>YOLO26n-pose 基线，s-pose 备选；真机再定。</p></div>
+    <div class="card"><div class="k">评分方式</div><div class="v">规则 <small>+ 覆盖率</small></div><p>角度/轴线/节奏逐项扣分；报告自动给 1–2 个纠正练习。</p></div>
+    <div class="card"><div class="k">隐私边界</div><div class="v">端侧 <small>优先</small></div><p>原始视频默认不出手机；云端只做可选复盘。</p></div>
+  </div>
+
+  <h2>一、已确认的 11 项</h2>
+  <table>
+    <thead><tr><th>决策</th><th>选择</th><th>对设计的影响</th></tr></thead>
+    <tbody>
+      <tr><td>平台</td><td><b>Android + iOS，Flutter 壳 + 原生推理</b></td><td>先 Android 真机；相机/推理原生，UI 复用</td></tr>
+      <tr><td>动作</td><td><b>4 个徒手动作全做</b></td><td>按“深蹲 → 俯卧撑 → 平板 → 弓步”推进</td></tr>
+      <tr><td>形态</td><td><b>端侧实时 + 组后报告</b></td><td>实时只给 1 条提示；组后给 Top 2 + 1 个练习</td></tr>
+      <tr><td>许可</td><td><b>开源 AGPL-3.0，不商业化</b></td><td>发布 APK 附 LICENSE/NOTICE；用户视频不进公开仓库</td></tr>
+      <tr><td>标准</td><td><b>公开指南 + 内部校准，后面请教练</b></td><td>报告标 <code>v0.1-provisional</code>；beta 前教练抽审</td></tr>
+      <tr><td>机位</td><td><b>固定手机 + 单机位 + App 引导</b></td><td>测不了的指标显示“未评估”</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、真实视频验证：管线通了，但评分不能乱用</h2>
+  <div class="split">
+    <div>
+      <img class="img" src="prototype/out/video-demo-752/contact-sheet.jpg" alt="真实视频骨架叠加"/>
+      <div class="caption">YOLO26n-pose 在真实视频上的 17 点叠加；深蹲底部/站立/过顶阶段都稳定。</div>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="card"><div class="k">检测</div><div class="v">348<small>/348 帧</small></div><p>1280×720 · 24 fps · 桌面 CPU 约 58–70 ms/帧</p></div>
+        <div class="card"><div class="k">计数</div><div class="v">2 <small>个完整 rep</small></div><p>开头不完整 rep 已被排除</p></div>
+        <div class="card"><div class="k">结果</div><div class="v">66 <small>分（仅调试）</small></div><p>过顶深蹲，变式不匹配，已加警告</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="quote">真实视频证明：<b>“YOLO26 → 关键点 → 规则 → 报告”是通的</b>。但也证明：<b>动作变式不匹配时，分数不可信</b>。</div>
+      <div class="warnbox" style="margin-top:14px">
+        <b>过顶深蹲 vs 徒手深蹲</b><br>
+        平衡 0.47 肩宽被判 fail，但过顶深蹲本来就会明显髋后移；节奏 0.8 s 也未必是错。拿徒手阈值硬评，会得出“看起来很专业、其实不对”的 66 分。
+      </div>
+      <div class="warnbox" style="margin-top:10px;border-color:#1d4ed8;background:#0b1a33;color:#bfdbfe">
+        <b>脚踝出画时，系统拒绝评分</b><br>
+        另一段徒手侧面视频脚踝仅 48% 可见；修复 NaN 关键点 bug 后，系统输出“拍摄质量不足”，不凑分数。
+      </div>
+      <div class="warnbox" style="margin-top:10px;border-color:#991b1b;background:#2a0f12;color:#fecdd3">
+        <b>正面 2D FPPA 不可信</b><br>
+        真实正面视频测得 37.6°（正常应接近 180°）。MVP 不开放正面评分，只保留实验记录。
+      </div>
+      <div class="warnbox" style="margin-top:10px;border-color:#92400e;background:#2a1c08;color:#fde68a">
+        <b>侧面“平衡”误杀</b><br>
+        MathWorks 7-rep 徒手侧面样本：髋后移 0.66–1.14 肩宽，旧阈值 0.08 把每个 rep 判 fail。v0.1.5 起侧面平衡标为“未评估”，不伪造结论；分数 43.6 → 54.5。
+      </div>
+      <div class="warnbox" style="margin-top:10px;border-color:#991b1b;background:#2a0f12;color:#fecdd3">
+        <b>全蹲拿 96 分</b><br>
+        用户 M01 17 rep：多数最低膝角 17–21°，旧规则把 &lt;80° 全当 pass，给出 96.9。D20 已确认严格大腿平行（&lt;50° fail），重跑 61.2 分。
+      </div>
+    </div>
+  </div>
+
+  <h2>三、边界状态：把“不评”做成产品</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag good">D17</span><h3 style="margin-top:8px">变式门槛</h3><p>只支持徒手深蹲；过顶/高脚杯/杠铃置灰，明确“暂不支持”，不让用户误入。</p></div>
+    <div class="card"><span class="tag bad">硬门槛</span><h3 style="margin-top:8px">脚踝出画</h3><p>脚踝覆盖 &lt;70% 时开始按钮不可用，只能重新摆位；深度/平衡不可信就不评。</p></div>
+    <div class="card"><span class="tag info">透明</span><h3 style="margin-top:8px">不评分的报告</h3><p>没有总分，但说明“为什么”和“下一次怎么拍”；这比硬凑 66 分更可信。</p></div>
+  </div>
+  <div class="caption">完整交互：<a href="wireframes/edge-states.html" style="color:#7dd3fc">边界状态线框</a> · 四屏主流程：<a href="wireframes/app-wireframe.html" style="color:#7dd3fc">核心界面线框</a></div>
+
+  <h2>四、已确认：D17 严格徒手 + D18 前腿 + D20 深度</h2>
+  <div class="grid g3">
+    <div class="card" style="border-color:#166534"><span class="tag good">已确认</span><h3 style="margin-top:8px">A. 严格徒手</h3><p>只评徒手深蹲；检测到器械/过顶直接提示“不支持”。先保证判得准。</p></div>
+    <div class="card"><span class="tag info">v1.1</span><h3 style="margin-top:8px">B. 用户选变式</h3><p>开始前选徒手/过顶/高脚杯，按变式切换阈值。体验完整，但每个变式都要校准。</p></div>
+    <div class="card"><span class="tag">后续</span><h3 style="margin-top:8px">C. 自动识别变式</h3><p>加器械/动作分类模型；成本最高，MVP 不建议。</p></div>
+    <div class="card" style="border-color:#166534"><span class="tag good">D20 已确认</span><h3 style="margin-top:8px">严格大腿平行</h3><p>80–105° pass；50–80° warning；&lt;50° 全蹲判 fail。M01 61.2、M02 49.3、M03 58.5，三人都因深度低分；已按 D21 加独立全蹲模式。</p></div>
+    <div class="card" style="border-color:#166534"><span class="tag good">D21 已确认</span><h3 style="margin-top:8px">独立全蹲模式</h3><p>30–80° pass；三人平行 61/49/58 → 全蹲 73/75/74，分开评分。</p></div>
+    <div class="card" style="border-color:#166534"><span class="tag good">D22 已确认</span><h3 style="margin-top:8px">开源 + Android APK</h3><p>整体 AGPL-3.0、不商业化；短期做安卓可用 APK，先 WebView 包装，再评估原生。</p></div>
+  </div>
+  <div class="caption" style="margin-top:8px">D18 已确认：开始前由用户选“左腿在前 / 右腿在前”；交互线框见 <a href="wireframes/lunge-flow.html" style="color:#7dd3fc">lunge-flow.html</a>。D20 见 <a href="docs/06-设计决策日志.md" style="color:#7dd3fc">06 决策日志</a>。</div>
+
+  <h2>五、下一步</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag good">短期目标</span><h3 style="margin-top:8px">安卓可用 APK</h3><p>开源 AGPL；先用 WebView 包装 PWA 出可安装 APK，再评估 CameraX 原生。</p></div>
+    <div class="card"><span class="tag warn">仍阻塞</span><h3 style="margin-top:8px">拍校准数据</h3><p>已有 3 人/3 段/46 rep；还差 3 段和 136 truth。当前 truth 与 engine 完全一致，需盲评。</p></div>
+    <div class="card"><span class="tag">技术</span><h3 style="margin-top:8px">全蹲模式 + 原生</h3><p>D21 独立全蹲已实现；原生 CameraX + LiteRT 仍待做。</p></div>
+    <div class="card"><span class="tag good">已完成</span><h3 style="margin-top:8px">4 个动作规则原型</h3><p>深蹲/俯卧撑/平板/弓步均已实现并有测试；弓步支持选择前腿。</p></div>
+  </div>
+
+  <div class="links">
+    <a href="docs/00-决策简报.md">决策简报</a>
+    <a href="docs/03-动作评分规则.md">评分规则</a>
+    <a href="docs/08-真实视频验证记录.md">真实验证记录</a>
+    <a href="docs/09-徒手深蹲拍摄脚本.md">拍摄脚本</a>
+    <a href="docs/10-教练评审工作表.pdf">教练评审表</a>
+    <a href="docs/11-数据采集包.pdf">数据采集包</a>
+    <a href="docs/12-训练与关键点评测.md">训练与评测</a>
+    <a href="docs/13-ONNX与移动端部署.md">ONNX 部署</a>
+    <a href="web-demo/README.md">浏览器演示</a>
+    <a href="diagrams/form-coach-architecture.html">架构图</a>
+    <a href="wireframes/app-wireframe.html">四屏线框</a>
+    <a href="wireframes/edge-states.html">边界状态</a>
+    <a href="prototype/out/video-demo-752/report.html">过顶视频报告</a>\n    <a href="prototype/out/video-demo-matlab/report.html">徒手侧面报告（7 rep）</a>
+    <a href="prototype/out/video-demo-raw/report.html">M01 实拍报告（17 rep）</a>
+    <a href="prototype/out/video-demo-m02/report.html">M02 侧面报告（14 rep）</a>
+    <a href="prototype/out/video-demo-m03/report.html">M03 侧面报告（15 rep）</a>
+    <a href="prototype/out/calibration/coverage.html">校准覆盖率报告</a>
+  </div>
+
+  <div class="foot">
+    结论：技术路线可行，但“评分可信”还差三件事——动作变式门槛、按变式校准阈值、正面/侧面各自的相位器。当前 66 分只证明管线通了，不证明判得准。<br>
+    模型权重来自 HF 镜像 openvision/yolo26-n-pose（AGPL-3.0，仅内部验证）；视频为 Mixkit 免费素材。
+  </div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

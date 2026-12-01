@@ -1,0 +1,16 @@
+{
+  "name": "FormCoach",
+  "version": "0.1.0",
+  "apk": "FormCoach-0.1.0-debug.apk",
+  "sha256": "A3C4C8C15EB548FE596247879AD46ADDDD9F6410BC9EB3F5E60360B88D1554E1",
+  "size": 23287421,
+  "package": "com.formcoach.app",
+  "minSdk": 24,
+  "targetSdk": 34,
+  "signed": "debug",
+  "license": "AGPL-3.0",
+  "notes": "Portrait 3:4; mobile 256px ONNX; local loopback server; measured ~12fps on WebView WASM; native CameraX is next.",
+  "fixes": [
+    "resources.arsc stored uncompressed and 4-byte aligned for Android 11+"
+  ]
+}

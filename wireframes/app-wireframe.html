@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>形准 FormCoach · 核心界面线框 v0.1</title>
+<style>
+  :root{
+    --bg:#070d18; --panel:#0e1828; --panel2:#111f33; --line:#1e3149;
+    --text:#e7eef8; --muted:#8ba0ba; --brand:#38bdf8; --brand2:#22d3ee;
+    --good:#4ade80; --warn:#fbbf24; --bad:#fb7185; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 700px at 20% -10%,#12253d 0%,var(--bg) 55%);color:var(--text);
+       font-family:"Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;}
+  .page{max-width:1500px;margin:0 auto;padding:46px 26px 70px}
+  .title{font-size:28px;margin:0 0 8px;letter-spacing:.4px}
+  .sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:760px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 34px}
+  .pill{border:1px solid var(--line);background:#0d1727;color:#b9cae0;border-radius:999px;padding:6px 12px;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;align-items:start}
+  .unit{min-width:0}
+  .caption{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+  .caption b{display:block;color:#dbe7f5;font-size:13px;margin-bottom:2px;font-weight:600}
+  .phone{width:100%;max-width:340px;margin:0 auto;aspect-ratio:9/19.2;background:#050a12;border:1px solid #26384f;
+         border-radius:44px;padding:9px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 4px rgba(255,255,255,.02) inset;position:relative}
+  .phone:before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:92px;height:24px;background:#050a12;border-radius:999px;z-index:5}
+  .screen{height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0b1524,#0a1220);position:relative;display:flex;flex-direction:column}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px;font-size:10px;color:#9db2ca}
+  .content{padding:8px 16px 16px;flex:1;display:flex;flex-direction:column;min-height:0}
+  .h1{font-size:20px;font-weight:700;margin:2px 0 2px}
+  .h2{font-size:13px;font-weight:600;margin:14px 0 8px;color:#cddbe9}
+  .small{font-size:11px;color:var(--muted);line-height:1.55}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .hero{background:linear-gradient(135deg,#0f2b45,#10243a 60%,#1b1740);border:1px solid #244666;border-radius:18px;padding:14px;margin-top:12px}
+  .hero .tag{font-size:10px;color:#7dd3fc;letter-spacing:1px;text-transform:uppercase}
+  .hero .big{font-size:24px;font-weight:800;margin:4px 0 2px}
+  .hero .btn{background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border-radius:12px;padding:9px 14px;font-size:12px;border:0}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ex{background:#0f1c2e;border:1px solid #1d3049;border-radius:16px;padding:12px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+  .ex .name{font-size:13px;font-weight:700}
+  .ex .tag{font-size:10px;color:var(--muted);margin-top:2px}
+  .ex .score{font-size:11px;color:var(--brand2);margin-top:8px}
+  .figure{height:46px;display:flex;align-items:center;justify-content:center;opacity:.95}
+  .tabbar{display:flex;justify-content:space-around;padding:10px 8px 16px;border-top:1px solid #17283e;background:#0a1321}
+  .tab{font-size:10px;color:#69809a;text-align:center}
+  .tab.active{color:var(--brand)}
+  .dot{width:5px;height:5px;border-radius:50%;background:currentColor;margin:0 auto 4px}
+  /* camera / setup */
+  .camera{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;border:1px solid #1e3149;
+          background:linear-gradient(180deg,#1b2b3d 0%,#152435 45%,#202b34 46%,#141d27 100%)}
+  .window{position:absolute;left:18%;top:18%;width:34%;height:30%;background:linear-gradient(135deg,#2b4b66,#173147);border:1px solid #315573;border-radius:4px;opacity:.7}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#1d2a36,#111a24)}
+  .silhouette{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:72%;opacity:.75}
+  .checklist{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(7,13,24,.82);border:1px solid #24405e;border-radius:14px;padding:10px 12px;backdrop-filter:blur(8px)}
+  .check{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfe0f1;padding:3px 0}
+  .tick{width:15px;height:15px;border-radius:50%;background:#0c2b1c;border:1px solid #1f6f45;color:var(--good);font-size:10px;display:flex;align-items:center;justify-content:center}
+  .warn .tick{background:#2a1d07;border-color:#8a5a12;color:var(--warn)}
+  .cta{background:linear-gradient(135deg,var(--brand),#2563eb);color:#04111f;font-weight:800;border-radius:14px;padding:12px;text-align:center;font-size:13px;margin-top:10px}
+  .guidetop{display:flex;align-items:center;gap:8px;padding:2px 0 8px}
+  .back{width:26px;height:26px;border-radius:9px;background:#101d2e;border:1px solid #1e3149;display:flex;align-items:center;justify-content:center;color:#9fb4cc;font-size:13px}
+  /* live */
+  .live{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;border:1px solid #1e3149;background:linear-gradient(180deg,#182838,#0f1a26 55%,#1b232c)}
+  .live .floor{height:30%}
+  .live .rep{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#bdd2e8}
+  .repbadge{background:rgba(7,13,24,.6);border:1px solid #2a4562;border-radius:999px;padding:4px 9px}
+  .count{position:absolute;left:0;right:0;bottom:92px;text-align:center;font-size:34px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+  .count small{font-size:12px;color:#9fb4cc;font-weight:500}
+  .cue{position:absolute;left:14px;right:14px;bottom:46px;background:rgba(8,18,30,.86);border:1px solid #2d5b7e;border-radius:12px;padding:9px 11px;font-size:12px;color:#e0f2fe;backdrop-filter:blur(8px)}
+  .cue b{color:var(--brand2)}
+  .statusdots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:16px;font-size:9px;color:#8ea4bb}
+  .sdot{display:flex;align-items:center;gap:5px}
+  .sdot i{width:7px;height:7px;border-radius:50%;display:block}
+  /* report */
+  .ring{width:120px;height:120px;margin:4px auto 0;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .val b{font-size:32px;line-height:1}
+  .ring .val span{font-size:9px;color:var(--muted);margin-top:3px}
+  .lead{text-align:center;font-size:11px;color:#cfe0f1;line-height:1.55;margin:8px 10px 0}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:58px;margin:10px 0 2px;padding:0 2px}
+  .bar{flex:1;background:linear-gradient(180deg,#38bdf8,#1d4ed8);border-radius:3px 3px 2px 2px;min-height:5px;opacity:.9}
+  .bar.bad{background:linear-gradient(180deg,#fb7185,#9f1239)}
+  .axis{display:flex;justify-content:space-between;font-size:8px;color:#6f849c}
+  .issue{background:#0f1c2e;border:1px solid #1d3049;border-left:3px solid var(--warn);border-radius:12px;padding:9px 10px;margin-top:8px}
+  .issue.bad{border-left-color:var(--bad)}
+  .issue .t{font-size:11px;font-weight:700}
+  .issue .d{font-size:10px;color:var(--muted);line-height:1.5;margin-top:2px}
+  .mini{font-size:10px;color:#7dd3fc;margin-top:6px}
+  .footer-note{margin-top:34px;color:#6f849c;font-size:11px;line-height:1.8;max-width:900px}
+  @media (max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.page{padding:26px 14px 50px}.title{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1 class="title">形准 FormCoach · 核心界面线框</h1>
+  <p class="sub">目标：让第一次使用的用户，在 30 秒内完成“架手机 → 校准 → 做动作 → 看懂一条建议”。以下为 v0.1 低保真线框，用于评审信息层级与交互，不是最终视觉。</p>
+  <div class="meta">
+    <span class="pill">4 个动作：深蹲 · 俯卧撑 · 平板 · 弓步</span>
+    <span class="pill">端侧实时</span>
+    <span class="pill">单机位</span>
+    <span class="pill">2026-11-24</span>
+  </div>
+
+  <div class="grid">
+    <!-- 1. home -->
+    <div class="unit">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row"><div><div class="h1">早上好，Alex</div><div class="small">今天练 12 分钟就够</div></div>
+            <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#06111f">A</div></div>
+
+          <div class="hero">
+            <div class="tag">今日建议</div>
+            <div class="big">深蹲 · 3 组</div>
+            <div class="small">上次 76 分，先注意“起身时膝盖别内扣”</div>
+            <div class="row" style="margin-top:10px"><span class="small">预计 8 分钟</span><button class="btn">开始</button></div>
+          </div>
+
+          <div class="h2">动作库</div>
+          <div class="cards">
+            <div class="ex"><div><div class="name">徒手深蹲</div><div class="tag">下肢 · 基础</div></div>
+              <div class="figure"><svg width="58" height="44" viewBox="0 0 58 44"><circle cx="20" cy="8" r="4" fill="#38bdf8"/><path d="M20 12 L20 25 L13 38 M20 25 L27 38 M14 18 L26 18" stroke="#38bdf8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="score">上次 76 分</div></div>
+            <div class="ex"><div><div class="name">俯卧撑</div><div class="tag">上肢 · 基础</div></div>
+              <div class="figure"><svg width="58" height="44" viewBox="0 0 58 44"><circle cx="12" cy="16" r="3.6" fill="#a78bfa"/><path d="M15 18 L27 24 L43 27 M27 24 L24 34 M43 27 L49 34" stroke="#a78bfa" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="score" style="color:#a78bfa">未练过</div></div>
+            <div class="ex"><div><div class="name">平板支撑</div><div class="tag">核心 · 基础</div></div>
+              <div class="figure"><svg width="58" height="44" viewBox="0 0 58 44"><circle cx="12" cy="19" r="3.6" fill="#22d3ee"/><path d="M15 21 L28 26 L45 26 M28 26 L27 35 M45 26 L47 35" stroke="#22d3ee" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="score" style="color:#22d3ee">目标 30 秒</div></div>
+            <div class="ex"><div><div class="name">弓步蹲</div><div class="tag">下肢 · 进阶</div></div>
+              <div class="figure"><svg width="58" height="44" viewBox="0 0 58 44"><circle cx="24" cy="8" r="4" fill="#fbbf24"/><path d="M24 12 L24 24 L16 34 M24 24 L33 29 L38 38 M18 17 L30 17" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="score" style="color:#fbbf24">新动作</div></div>
+          </div>
+          <div style="background:#0f1c2e;border:1px solid #1d3049;border-radius:14px;padding:10px;margin-top:10px">
+            <div class="row"><span class="small">本周训练</span><span class="small" style="color:#38bdf8">2 / 3 次</span></div>
+            <div style="height:6px;background:#1b2c42;border-radius:999px;margin-top:7px;overflow:hidden"><div style="width:66%;height:100%;background:linear-gradient(90deg,#38bdf8,#22d3ee)"></div></div>
+          </div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="tabbar">
+          <div class="tab active"><div class="dot"></div>训练</div>
+          <div class="tab"><div class="dot"></div>记录</div>
+          <div class="tab"><div class="dot"></div>我的</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>01 首页 / 动作库</b>只推一个“今日建议”，降低选择成本；上次问题直接带到下次。</div>
+    </div>
+
+    <!-- 2. setup -->
+    <div class="unit">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="guidetop"><div class="back">‹</div><div><div style="font-size:13px;font-weight:700">摆放手机</div><div class="small">深蹲 · 侧面机位</div></div></div>
+          <div class="camera">
+            <div class="window"></div>
+            <div class="floor"></div>
+            <svg class="silhouette" viewBox="0 0 200 300">
+              <ellipse cx="100" cy="42" rx="18" ry="21" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 5"/>
+              <path d="M100 64 L100 150 M100 92 L64 124 M100 92 L136 124 M100 150 L76 228 M100 150 L124 228 M76 228 L72 276 M124 228 L128 276"
+                    fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+            </svg>
+            <div style="position:absolute;top:12px;left:12px;right:12px;text-align:center;font-size:10px;color:#d7e9fa;background:rgba(7,13,24,.55);border:1px solid #2a4562;border-radius:999px;padding:5px 8px">把全身放进虚线里 · 手机与髋同高</div>
+            <div class="checklist">
+              <div class="check"><span class="tick">✓</span>全身入镜（头、髋、脚踝）</div>
+              <div class="check"><span class="tick">✓</span>距离合适（身高占画面 60–85%）</div>
+              <div class="check warn"><span class="tick">!</span>往左移 20 cm，让侧面更清楚</div>
+              <div class="check"><span class="tick">✓</span>光线充足，关键点稳定</div>
+            </div>
+          </div>
+          <div class="cta">就是这里 · 开始校准</div>
+          <div class="small" style="text-align:center;margin-top:7px">校准只需自然站立 2 秒</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>02 机位引导</b>用剪影 + 4 条具体检查替代“请站好”；失败时给可执行动作，不报错。</div>
+    </div>
+
+    <!-- 3. live -->
+    <div class="unit">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row" style="padding:0 2px 8px"><div><div style="font-size:13px;font-weight:700">徒手深蹲 · 第 2 组</div><div class="small">目标 15 次 · 00:42</div></div><div class="back">Ⅱ</div></div>
+          <div class="live">
+            <div class="floor"></div>
+            <div class="rep"><span class="repbadge">侧面 · 置信度 96%</span><span class="repbadge">● REC</span></div>
+            <svg viewBox="0 0 300 380" style="position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:88%;height:88%">
+              <circle cx="150" cy="54" r="17" fill="none" stroke="#e2f3ff" stroke-width="2.6"/>
+              <path d="M150 71 L150 190 M150 112 L105 150 M150 112 L195 150 M150 190 L118 274 M150 190 L182 274 M118 274 L112 344 M182 274 L188 344"
+                    fill="none" stroke="#e2f3ff" stroke-width="3.2" stroke-linecap="round" opacity=".92"/>
+              <path d="M104 150 L96 202 M196 150 L204 202" fill="none" stroke="#e2f3ff" stroke-width="3" stroke-linecap="round" opacity=".92"/>
+              <circle cx="150" cy="190" r="5" fill="#38bdf8"/><circle cx="118" cy="274" r="5" fill="#38bdf8"/><circle cx="182" cy="274" r="5" fill="#38bdf8"/>
+            </svg>
+            <div class="count">12 <small>/ 15</small></div>
+            <div class="cue"><b>蹲深一点</b> · 大腿还没到平行</div>
+            <div class="statusdots">
+              <span class="sdot"><i style="background:#4ade80"></i>深度</span>
+              <span class="sdot"><i style="background:#fbbf24"></i>膝盖</span>
+              <span class="sdot"><i style="background:#334155"></i>节奏</span>
+            </div>
+          </div>
+          <div class="cta" style="background:#132338;color:#b9cae0;border:1px solid #28425f">结束这一组</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>03 实时训练</b>骨架只做定位，不每帧红绿闪烁；同时只给一条提示，3 个状态点可点开看解释。</div>
+    </div>
+
+    <!-- 4. report -->
+    <div class="unit">
+      <div class="phone"><div class="screen">
+        <div class="status"><span>9:41</span><span>● ● ●</span></div>
+        <div class="content">
+          <div class="row" style="padding:0 2px 0"><div><div style="font-size:13px;font-weight:700">深蹲 · 第 2 组</div><div class="small">今天 10:24 · 侧面机位</div></div><div class="back">×</div></div>
+          <div class="ring">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#1b2c42" stroke-width="10"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="75"/>
+            </svg>
+            <div class="val"><b>76</b><span>良好 · 15 次</span></div>
+          </div>
+          <div class="lead">深度够了，起身时膝盖有点内扣。<br>下次先改这一个点。</div>
+
+          <div class="bars">
+            <div class="bar" style="height:80%"></div><div class="bar" style="height:86%"></div><div class="bar" style="height:74%"></div>
+            <div class="bar" style="height:90%"></div><div class="bar" style="height:82%"></div><div class="bar bad" style="height:38%"></div>
+            <div class="bar" style="height:76%"></div><div class="bar" style="height:88%"></div><div class="bar" style="height:92%"></div>
+            <div class="bar" style="height:70%"></div><div class="bar" style="height:84%"></div><div class="bar" style="height:64%"></div>
+            <div class="bar" style="height:78%"></div><div class="bar" style="height:86%"></div><div class="bar" style="height:80%"></div>
+          </div>
+          <div class="axis"><span>1</span><span>5</span><span>10</span><span>15</span></div>
+
+          <div class="issue bad"><div class="t">① 起身时膝盖内扣</div><div class="d">第 6、12 次最明显。长期可能增加膝关节压力。下次起身时把膝盖往小脚趾方向推。</div><div class="mini">看关键帧 ›</div></div>
+          <div class="issue"><div class="t">② 最低点还差 3°</div><div class="d">平均膝角 108°，目标 105° 以内。先不加次数，做 3×8 箱式深蹲。</div><div class="mini">加入纠正练习 ›</div></div>
+
+          <div style="background:#0f1c2e;border:1px solid #1d3049;border-radius:14px;padding:10px;margin-top:8px">
+            <div class="row"><div><div style="font-size:11px;font-weight:700">下次训练</div><div class="small">箱式深蹲 3×8 · 8 分钟</div></div><div class="mini">加入 ›</div></div>
+          </div>
+
+          <div style="flex:1"></div>
+          <div class="small" style="text-align:center;margin-top:6px">本次未评估：足跟离地（需足部关键点）</div>
+        </div>
+      </div></div>
+      <div class="caption"><b>04 组报告</b>总分 + 一句话结论 + 逐次条形图 + Top 2；未评估项必须显式说明。</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    评审重点：① 首页是否只该推一个动作？② 机位引导的 4 条检查是否足够/太多？③ 实时页是否只保留 1 条提示？④ 报告是否先给“下一次怎么做”，而不是先给分数？
+  </div>
+</div>
+</body>
+</html>

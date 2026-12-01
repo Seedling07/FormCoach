@@ -1,0 +1,25 @@
+{
+  "name": "FormCoach Native",
+  "version": "0.1.0-native",
+  "versionCode": 1,
+  "package": "com.formcoach.nativeapp",
+  "file": "FormCoach-native-0.1.0.apk",
+  "sizeBytes": 33397743,
+  "sha256": "C049CCAA13BE87703A4D0ADD7D7C3B190134CE3F9941EF0FFE9772AA3E41B709",
+  "minSdk": 24,
+  "targetSdk": 34,
+  "abi": [
+    "arm64-v8a"
+  ],
+  "camera": "Camera2 front/back switch; front mirrored; rear flashlight toggle",
+  "inference": "ONNX Runtime Android CPU, 256x256, 2 threads",
+  "measured": {
+    "inferenceMs": "39-41",
+    "fps": "17-19",
+    "thermalFps": "11-13"
+  },
+  "license": "AGPL-3.0",
+  "commercial": false,
+  "builtAt": "2026-11-30",
+  "notes": "debug signed; competition/self-test only; native currently squat only"
+}

@@ -1,0 +1,143 @@
+    private LinearLayout stepperRow(String title, int initial, int min, int max,
+                                    java.util.function.IntConsumer onChange) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(14), dp(10), dp(14), dp(10));
+        row.setBackground(rounded(Color.rgb(17, 27, 48), 16));
+
+        TextView name = new TextView(this);
+        name.setText(title);
+        name.setTextColor(Color.rgb(203, 213, 225));
+        name.setTextSize(15);
+        row.addView(name, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        int[] value = {initial};
+        TextView number = new TextView(this);
+        number.setText(String.valueOf(initial));
+        number.setTextColor(Color.WHITE);
+        number.setTextSize(24);
+        number.setGravity(Gravity.CENTER);
+        number.setMinWidth(dp(44));
+        cnTypeface(number);
+
+        Button minus = new Button(this);
+        minus.setText("−");
+        minus.setTextSize(20);
+        minus.setAllCaps(false);
+        minus.setTextColor(Color.WHITE);
+        minus.setBackground(rounded(Color.rgb(30, 41, 59), 14));
+        minus.setPadding(0, 0, 0, 0);
+        minus.setOnClickListener(v -> {
+            value[0] = Math.max(min, value[0] - 1);
+            number.setText(String.valueOf(value[0]));
+            onChange.accept(value[0]);
+        });
+
+        Button plus = new Button(this);
+        plus.setText("+");
+        plus.setTextSize(20);
+        plus.setAllCaps(false);
+        plus.setTextColor(Color.WHITE);
+        plus.setBackground(rounded(Color.rgb(37, 99, 235), 14));
+        plus.setPadding(0, 0, 0, 0);
+        plus.setOnClickListener(v -> {
+            value[0] = Math.min(max, value[0] + 1);
+            number.setText(String.valueOf(value[0]));
+            onChange.accept(value[0]);
+        });
+
+        row.addView(minus, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        row.addView(number, new LinearLayout.LayoutParams(dp(54), ViewGroup.LayoutParams.WRAP_CONTENT));
+        row.addView(plus, new LinearLayout.LayoutParams(dp(40), dp(40)));
+        return row;
+    }
+
+    private void cnTypeface(TextView view) {
+        view.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+    }
+
+    private void showSetupDialog() {
+        if (setupDialog != null && setupDialog.isShowing()) return;
+        Dialog dialog = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(Color.rgb(8, 15, 30));
+        box.setPadding(dp(26), dp(28), dp(26), dp(28));
+
+        TextView title = new TextView(this);
+        title.setText("准备训练");
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(30);
+        cnTypeface(title);
+        box.addView(title);
+
+        TextView sub = new TextView(this);
+        sub.setText("先选每组次数和组数，再开始倒数");
+        sub.setTextColor(Color.rgb(148, 163, 184));
+        sub.setTextSize(14);
+        sub.setPadding(0, dp(6), 0, dp(26));
+        box.addView(sub);
+
+        int[] reps = {10};
+        int[] sets = {3};
+        TextView summary = new TextView(this);
+        summary.setTextColor(Color.rgb(147, 197, 253));
+        summary.setTextSize(15);
+        summary.setGravity(Gravity.CENTER);
+
+        Runnable refreshSummary = () -> summary.setText(
+                reps[0] + " 次 × " + sets[0] + " 组 = " + (reps[0] * sets[0]) + " 次");
+
+        box.addView(stepperRow("每组次数", reps[0], 1, 30, v -> { reps[0] = v; refreshSummary.run(); }),
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        View gap = new View(this);
+        box.addView(gap, new LinearLayout.LayoutParams(1, dp(10)));
+        box.addView(stepperRow("组数", sets[0], 1, 10, v -> { sets[0] = v; refreshSummary.run(); }),
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        LinearLayout.LayoutParams summaryLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        summaryLp.setMargins(0, dp(20), 0, dp(14));
+        box.addView(summary, summaryLp);
+        refreshSummary.run();
+
+        Button start = new Button(this);
+        start.setText("开始训练");
+        start.setTextSize(17);
+        start.setAllCaps(false);
+        start.setTextColor(Color.WHITE);
+        start.setBackground(rounded(Color.rgb(37, 99, 235), 22));
+        start.setPadding(0, dp(14), 0, dp(14));
+        start.setStateListAnimator(null);
+        start.setOnClickListener(v -> {
+            targetReps = reps[0];
+            targetSets = sets[0];
+            dialog.dismiss();
+            setupDialog = null;
+            repInSet = 0;
+            completedSets = 0;
+            MainActivity.this.reps = 0;
+            repList.clear();
+            beginCountdown();
+        });
+        box.addView(start, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView hint = new TextView(this);
+        hint.setText("建议：手机竖放，离人 2–3 米，全身入镜");
+        hint.setTextColor(Color.rgb(100, 116, 139));
+        hint.setTextSize(12);
+        hint.setGravity(Gravity.CENTER);
+        hint.setPadding(0, dp(14), 0, 0);
+        box.addView(hint);
+
+        dialog.setContentView(box);
+        dialog.setCancelable(false);
+        dialog.show();
+        setupDialog = dialog;
+    }
+
+

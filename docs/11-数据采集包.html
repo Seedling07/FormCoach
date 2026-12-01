@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>形准 FormCoach · 数据采集包</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #111827; background: #fff; font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; font-size: 10pt; line-height: 1.55; }
+  .page { max-width: 190mm; margin: 0 auto; }
+  h1 { font-size: 18pt; margin: 0 0 2mm; }
+  h2 { font-size: 12.5pt; margin: 6mm 0 2mm; border-left: 4px solid #2563eb; padding-left: 2.5mm; }
+  h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm; }
+  .sub { color: #4b5563; font-size: 9pt; }
+  .meta { display: flex; gap: 4mm; flex-wrap: wrap; margin: 3mm 0 4mm; font-size: 8.5pt; color: #374151; }
+  .pill { border: 1px solid #d1d5db; border-radius: 999px; padding: 1mm 2.5mm; }
+  .box { border: 1px solid #d1d5db; background: #f9fafb; border-radius: 2mm; padding: 3mm 3.5mm; margin: 3mm 0; }
+  .warn { border-color: #f59e0b; background: #fffbeb; }
+  .danger { border-color: #ef4444; background: #fef2f2; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 3mm; font-size: 8.8pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d1d5db; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
+  th { background: #f3f4f6; font-weight: 700; }
+  .blank { height: 7.5mm; }
+  .check { font-size: 10.5pt; letter-spacing: .5px; }
+  .small { font-size: 8.2pt; color: #4b5563; }
+  .pagebreak { page-break-before: always; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 6mm; }
+  .line { border-bottom: 1px solid #111827; height: 8mm; }
+  .footer { color: #6b7280; font-size: 7.5pt; margin-top: 5mm; border-top: 1px solid #e5e7eb; padding-top: 2mm; }
+  ul { margin: 1mm 0 1mm 5mm; padding: 0; }
+  li { margin-bottom: .8mm; }
+  ol { margin: 1mm 0 1mm 5mm; padding: 0; }
+  @media print { .no-print { display: none; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>形准 FormCoach · 数据采集包</h1>
+  <div class="sub">知情同意 · 受试者信息 · 拍摄记录 · 撤回/删除。模板需经项目方法务/合规审核后使用。</div>
+  <div class="meta">
+    <span class="pill">版本 v0.1</span>
+    <span class="pill">2026-11-26</span>
+    <span class="pill">仅限 18 岁以上</span>
+    <span class="pill">视频默认不出本地</span>
+  </div>
+
+  <div class="box warn">
+    <b>使用说明：</b>每名受试者一份同意书 + 一份信息表；每次拍摄一份记录表。受试者可拒绝任何一项，不影响其权益。不要把未去标识化的视频发给项目组以外的人。
+  </div>
+
+  <h2>1. 知情同意书</h2>
+  <div class="small">项目名称：形准 FormCoach 动作识别校准 · 主办方：[填写团队/公司] · 联系人：[姓名/邮箱/电话]</div>
+
+  <h3>1.1 目的</h3>
+  <p>采集您做徒手深蹲的视频，用于校准“手机摄像头识别动作是否标准”的算法与评分阈值。不是医疗检查，不提供诊断。</p>
+
+  <h3>1.2 采集内容</h3>
+  <ul>
+    <li>全身视频（含头、髋、膝、脚踝）；</li>
+    <li>身高、体重、训练年限、动作变式等自报信息；</li>
+    <li>不采集人脸识别信息、声纹、身份证号；视频以编号命名。</li>
+  </ul>
+
+  <h3>1.3 使用方式（请逐项勾选）</h3>
+  <table>
+    <tr><th style="width:78%">用途</th><th style="width:22%">是否同意</th></tr>
+    <tr><td>用于本项目的关键点标注、算法校准与内部评测</td><td class="check">☐ 同意　☐ 不同意</td></tr>
+    <tr><td>去标识化后用于姿态识别模型的训练/评测</td><td class="check">☐ 同意　☐ 不同意</td></tr>
+    <tr><td>仅使用骨骼关键点/评分报告做内部展示（不出现原视频）</td><td class="check">☐ 同意　☐ 不同意</td></tr>
+  </table>
+  <div class="small">不同意某一项不影响您参加其他部分；您可以只同意“本次校准”，不授权模型训练。</div>
+
+  <h3>1.4 存储与期限</h3>
+  <ul>
+    <li>视频存放在受控设备/加密目录，仅项目组成员可访问；</li>
+    <li>默认保存 <b>12 个月</b>；到期或您要求时删除；</li>
+    <li>不向第三方共享，不用于广告/人脸识别；如需跨境传输，将另行征得同意。</li>
+  </ul>
+
+  <h3>1.5 风险与权益</h3>
+  <ul>
+    <li>徒手深蹲可能导致疲劳/肌肉酸痛；您可随时停止，不需要理由；</li>
+    <li>如您有膝/髋/腰疼痛、术后、孕期等情况，请提前告知，我们会跳过或取消拍摄；</li>
+    <li>自愿参加；可跳过任何问题；可随时撤回同意并要求删除；</li>
+    <li>报酬/补偿：[填写，如无则写“无”]。</li>
+  </ul>
+
+  <h3>1.6 同意声明</h3>
+  <div class="box">
+    <div class="check">☐ 我已阅读并理解以上内容，有机会提问。</div>
+    <div class="check">☐ 我确认已满 18 岁。</div>
+    <div class="check">☐ 我自愿参加，并同意按上面勾选的用途使用我的数据。</div>
+    <div class="check">☐ 我知道可以随时撤回/删除。</div>
+  </div>
+
+  <div class="sign">
+    <div><div class="line"></div><div class="small">受试者签名 / 日期</div></div>
+    <div><div class="line"></div><div class="small">项目组成员签名 / 日期</div></div>
+  </div>
+
+  <div class="footer">本同意书为模板，不构成法律意见；正式使用前请按适用法律（如 PIPL/GDPR）审核。</div>
+
+  <h2 class="pagebreak">2. 受试者信息表</h2>
+  <table>
+    <tr><th style="width:24%">受试者编号</th><td colspan="3"></td></tr>
+    <tr><th>年龄范围</th><td>☐ 18–24　☐ 25–34　☐ 35–44　☐ 45–54　☐ 55+</td><th style="width:18%">性别</th><td>☐ 女　☐ 男　☐ 不愿透露</td></tr>
+    <tr><th>身高（cm）</th><td></td><th>体重（kg）</th><td></td></tr>
+    <tr><th>力量训练年限</th><td>☐ &lt;1 年　☐ 1–3 年　☐ 3–5 年　☐ 5 年+</td><th>每周运动</th><td>☐ 0–1 次　☐ 2–3 次　☐ 4 次+</td></tr>
+    <tr><th>伤病史（可选）</th><td colspan="3">膝/髋/腰/其他：</td></tr>
+    <tr><th>今天是否有疼痛？</th><td colspan="3">☐ 无　☐ 有（部位/程度）：</td></tr>
+    <tr><th>服装/地面</th><td colspan="3">上衣：　　　裤子：　　　鞋：　　　地面：</td></tr>
+    <tr><th>备注</th><td colspan="3" class="blank"></td></tr>
+  </table>
+
+  <h2>3. 拍摄记录表</h2>
+  <table>
+    <tr><th style="width:20%">日期/时间</th><td></td><th style="width:20%">拍摄人</th><td></td></tr>
+    <tr><th>设备/型号</th><td></td><th>分辨率/帧率</th><td></td></tr>
+    <tr><th>镜头高度（cm）</th><td></td><th>距离（m）</th><td></td></tr>
+    <tr><th>机位</th><td>☐ 侧面　☐ 正面　☐ 侧前 30–45°</td><th>光线</th><td>☐ 均匀　☐ 逆光　☐ 低光</td></tr>
+    <tr><th>地面/背景</th><td></td><th>脚踝是否完整</th><td>☐ 是　☐ 否</td></tr>
+  </table>
+
+  <table>
+    <thead><tr><th style="width:30%">片段</th><th style="width:12%">次数</th><th style="width:16%">机位</th><th style="width:12%">完成</th><th>文件名 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td>标准 1</td><td>5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>标准 2</td><td>5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>标准 3</td><td>5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>浅蹲</td><td>3–5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>慢速</td><td>3–5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>快速</td><td>3–5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>躯干前倾</td><td>3–5</td><td>side</td><td class="check">☐</td><td></td></tr>
+      <tr><td>正面补充（可选）</td><td>3</td><td>front</td><td class="check">☐</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <b>拍摄后自检：</b>
+    <div class="check">☐ 脚踝覆盖 ≥70%　☐ 全身入镜　☐ 无第二人抢镜　☐ 每个片段可分辨站立/最低点/站立　☐ 文件已按编号命名</div>
+  </div>
+
+  <h2 class="pagebreak">4. 数据撤回 / 删除申请</h2>
+  <div class="small">您可以随时要求删除全部或部分数据；我们将在 30 天内完成，并书面/邮件确认。</div>
+  <table>
+    <tr><th style="width:24%">受试者编号</th><td colspan="3"></td></tr>
+    <tr><th>申请类型</th><td colspan="3">☐ 删除全部数据　☐ 撤回“模型训练”授权　☐ 撤回“内部展示”授权　☐ 其他：</td></tr>
+    <tr><th>涉及片段</th><td colspan="3">☐ 全部　☐ 指定文件名：</td></tr>
+    <tr><th>申请日期</th><td></td><th>期望完成</th><td></td></tr>
+    <tr><th>受试者签名</th><td colspan="3" class="blank"></td></tr>
+    <tr><th>处理人/日期</th><td colspan="3">已删除/已脱敏：　　　　　签名：</td></tr>
+  </table>
+  <div class="box danger">
+    <b>注意：</b>删除是不可逆的。若数据已进入模型训练且无法分离，我们会删除原始数据/标注，并在模型卡中记录“不可追溯删除”的限制；具体以合规审核为准。
+  </div>
+
+  <div class="footer">形准 FormCoach · 数据采集包 v0.1 · 2026-11-26 · 模板，需法务/合规审核后使用。</div>
+</div>
+</body>
+</html>
